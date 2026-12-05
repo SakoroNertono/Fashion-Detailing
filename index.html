@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>PRO-Блеск | Детейлинг-центр</title>
+  <style>
+    /* Сброс и глобальные стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0a0c0f;
+      color: #eef2f5;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Яркие акценты */
+    .accent {
+      color: #f5b042;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5b042;
+      color: #0a0c0f;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 176, 66, 0.25);
+    }
+
+    .btn:hover {
+      background: #ffc25e;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(245, 176, 66, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f5b042;
+      color: #f5b042;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #f5b042;
+      color: #0a0c0f;
+      box-shadow: 0 8px 20px rgba(245, 176, 66, 0.3);
+    }
+
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: #a0aab5;
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin-bottom: 48px;
+    }
+
+    /* Шапка / главный экран */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 80px 0 60px;
+      background: radial-gradient(circle at 80% 30%, rgba(245, 176, 66, 0.08) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 176, 66, 0.15);
+      color: #f5b042;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+      border: 1px solid rgba(245, 176, 66, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #b8c2cc;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Карточки услуг */
+    .services {
+      padding: 100px 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: #13181e;
+      border-radius: 28px;
+      padding: 32px 24px;
+      transition: all 0.3s ease;
+      border: 1px solid #1f262e;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #f5b042;
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.8);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      color: #9aa6b2;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .service-price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #f5b042;
+      margin-bottom: 6px;
+    }
+
+    .service-price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #7e8a96;
+    }
+
+    .service-tag {
+      font-size: 0.85rem;
+      color: #6f7c88;
+      border-top: 1px solid #1f262e;
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    /* До / После */
+    .before-after {
+      padding: 80px 0;
+    }
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .ba-item {
+      background: #13181e;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #1f262e;
+    }
+
+    .ba-label {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: #0f1318;
+      font-weight: 600;
+      border-bottom: 1px solid #1f262e;
+    }
+
+    .ba-label span:first-child {
+      color: #f5b042;
+    }
+
+    .ba-label span:last-child {
+      color: #7e8a96;
+    }
+
+    .ba-image-placeholder {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #2d3742;
+      background: linear-gradient(145deg, #1a212a, #0d1116);
+      position: relative;
+    }
+
+    .ba-image-placeholder::before {
+      content: "📸";
+      font-size: 3.5rem;
+      opacity: 0.3;
+      position: absolute;
+    }
+
+    .ba-image-placeholder span {
+      position: relative;
+      z-index: 1;
+      background: rgba(0,0,0,0.6);
+      padding: 8px 24px;
+      border-radius: 40px;
+      color: #a0aab5;
+      font-size: 0.95rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Отзывы */
+    .reviews {
+      padding: 80px 0;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: #13181e;
+      border-radius: 28px;
+      padding: 32px;
+      border: 1px solid #1f262e;
+      transition: 0.2s;
+    }
+
+    .review-card:hover {
+      border-color: #2e3a44;
+    }
+
+    .review-stars {
+      color: #f5b042;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .review-text {
+      font-size: 1rem;
+      color: #cbd5e0;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1f2a33;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #f5b042;
+      font-size: 1.1rem;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .author-info span {
+      font-size: 0.85rem;
+      color: #7e8a96;
+    }
+
+    /* Контакты */
+    .contacts {
+      padding: 80px 0 100px;
+    }
+
+    .contacts-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      background: #13181e;
+      border-radius: 32px;
+      padding: 48px;
+      border: 1px solid #1f262e;
+    }
+
+    .contacts-info h2 {
+      margin-bottom: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7e8a96;
+      margin-bottom: 4px;
+    }
+
+    .contact-item p, .contact-item a {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #eef2f5;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      color: #f5b042;
+    }
+
+    .map-placeholder {
+      background: #0f1318;
+      border-radius: 24px;
+      height: 100%;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #262f38;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .map-placeholder p {
+      color: #7e8a96;
+      margin-bottom: 20px;
+    }
+
+    .map-placeholder .btn {
+      padding: 12px 28px;
+      font-size: 0.95rem;
+    }
+
+    /* Футер */
+    .footer {
+      border-top: 1px solid #1a2128;
+      padding: 40px 0;
+      text-align: center;
+      color: #5a6a78;
+      font-size: 0.9rem;
+    }
+
+    /* Адаптив */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contacts-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        padding: 60px 0 40px;
+        text-align: center;
+      }
+      .hero-content {
+        margin: 0 auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      h2 {
+        font-size: 1.9rem;
+      }
+      .ba-grid {
+        grid-template-columns: 1fr;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .contacts-wrapper {
+        padding: 32px 24px;
+      }
+      .section-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .btn {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+        width: 100%;
+        justify-content: center;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .container {
+        padding: 0 18px;
+      }
+      .ba-image-placeholder {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">✨ Детейлинг-центр премиум-класса</div>
+        <h1>Ваша машина <span class="accent">заслуживает</span> блеска</h1>
+        <p>Полировка, химчистка и оклейка плёнкой — делаем авто как с иголочки. Быстро, аккуратно и с гарантией результата.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/79123456789?text=Здравствуйте,%20хочу%20записаться%20в%20PRO-Блеск" target="_blank" class="btn">📱 Записаться в WhatsApp</a>
+          <a href="#services" class="btn btn-outline">Смотреть услуги</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Что мы делаем <span class="accent">лучше всех</span></h2>
+      <p class="section-subtitle">Четыре ключевых направления, которые вернут вашему автомобилю заводской лоск и защитят его на годы.</p>
+
+      <div class="services-grid">
+        <!-- Карточка 1 -->
+        <div class="service-card">
+          <div class="service-icon">✨</div>
+          <h3>Полировка кузова</h3>
+          <p class="service-desc">Убираем царапины, голограммы и матовость. Кузов снова сияет как из салона.</p>
+          <div class="service-price">от 12 000 ₽ <small>/ 1 этап</small></div>
+          <div class="service-tag">⏱ 4–6 часов • Гарантия 1 год</div>
+        </div>
+        <!-- Карточка 2 -->
+        <div class="service-card">
+          <div class="service-icon">🧼</div>
+          <h3>Химчистка салона</h3>
+          <p class="service-desc">Глубокая чистка всех поверхностей: от потолка до багажника. Убираем запахи и пятна.</p>
+          <div class="service-price">от 8 500 ₽ <small>/ комплекс</small></div>
+          <div class="service-tag">⏱ 3–5 часов • Сушка входит</div>
+        </div>
+        <!-- Карточка 3 -->
+        <div class="service-card">
+          <div class="service-icon">🛡️</div>
+          <h3>Оклейка плёнкой</h3>
+          <p class="service-desc">Защита от сколов, царапин и ультрафиолета. Матовая, глянцевая или цветная — на выбор.</p>
+          <div class="service-price">от 25 000 ₽ <small>/ полный кузов</small></div>
+          <div class="service-tag">⏱ 2–3 дня • Плёнка 5 лет</div>
+        </div>
+        <!-- Карточка 4 -->
+        <div class="service-card">
+          <div class="service-icon">💎</div>
+          <h3>Керамика</h3>
+          <p class="service-desc">Жидкое стекло для кузова. Грязь не липнет, вода скатывается, блеск держится месяцами.</p>
+          <div class="service-price">от 18 000 ₽ <small>/ состав + работа</small></div>
+          <div class="service-tag">⏱ 1–2 дня • Эффект до 2 лет</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- До / После -->
+  <section class="before-after">
+    <div class="container">
+      <h2>Результат <span class="accent">говорит сам</span></h2>
+      <p class="section-subtitle">Каждый автомобиль проходит несколько этапов контроля качества. Вот как меняется внешний вид после наших процедур.</p>
+
+      <div class="ba-grid">
+        <div class="ba-item">
+          <div class="ba-label">
+            <span>До</span>
+            <span>Полировка кузова</span>
+          </div>
+          <img src="https://kandinskylab.pro/before1.png" alt="До полировки кузова" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px;">
+        </div>
+        <div class="ba-item">
+          <div class="ba-label">
+            <span>После</span>
+            <span>Полировка кузова</span>
+          </div>
+          <img src="https://kandinskylab.pro/after1.png" alt="После полировки кузова" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px;">
+        </div>
+      </div>
+
+      <div class="ba-grid" style="margin-top: 24px;">
+        <div class="ba-item">
+          <div class="ba-label">
+            <span>До</span>
+            <span>Химчистка салона</span>
+          </div>
+          <img src="https://kandinskylab.pro/before2.png" alt="До химчистки салона" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px;">
+        </div>
+        <div class="ba-item">
+          <div class="ba-label">
+            <span>После</span>
+            <span>Химчистка салона</span>
+          </div>
+          <img src="https://kandinskylab.pro/after2.png" alt="После химчистки салона" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section class="reviews">
+    <div class="container">
+      <h2>Клиенты <span class="accent">доверяют</span></h2>
+      <p class="section-subtitle">Более 500 автомобилей прошли через руки наших мастеров. Вот что они говорят.</p>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«После полировки машина выглядит лучше, чем при покупке из салона. Парни работают чисто, всё объясняют. Отдельное спасибо за керамику — грязь вообще не держится!»</p>
+          <div class="review-author">
+            <div class="author-avatar">АМ</div>
+            <div class="author-info">
+              <strong>Алексей М.</strong>
+              <span>Toyota Camry • полировка + керамика</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Заказывала химчистку салона после детей и собаки. Результат превзошёл ожидания — ни одного пятна, запах свежести. Приятно, что сделали быстрее заявленного.»</p>
+          <div class="review-author">
+            <div class="author-avatar">ЕК</div>
+            <div class="author-info">
+              <strong>Екатерина К.</strong>
+              <span>Kia Sportage • химчистка салона</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Оклеивал плёнкой весь кузов. Цвет выбрал матовый синий — смотрится бомбически. Мастера подошли творчески, показали образцы, посоветовали. Доволен на 100%.»</p>
+          <div class="review-author">
+            <div class="author-avatar">ДС</div>
+            <div class="author-info">
+              <strong>Дмитрий С.</strong>
+              <span>BMW 3 series • оклейка плёнкой</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="contacts-wrapper">
+        <div class="contacts-info">
+          <h2>Приезжайте <span class="accent">в гости</span></h2>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Адрес</strong>
+              <p>Москва, ул. Автозаводская, 18, стр. 4</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Телефон</strong>
+              <p><a href="tel:+79123456789">+7 (912) 345-67-89</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕒</div>
+            <div>
+              <strong>Режим работы</strong>
+              <p>Ежедневно с 9:00 до 21:00</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <strong>Почта</strong>
+              <p><a href="mailto:hello@problesk.ru">hello@problesk.ru</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <p>🗺️ Здесь будет карта</p>
+          <a href="https://yandex.ru/maps/?text=Москва%20ул.%20Автозаводская%2018" target="_blank" class="btn btn-outline">Открыть в Яндекс.Картах</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 PRO-Блеск — детейлинг-центр. Все права защищены.</p>
+      <p style="margin-top: 8px; font-size: 0.85rem;">Полировка • Химчистка • Оклейка • Керамика</p>
+    </div>
+  </footer>
+
+  <!-- Плавный скролл для якорей -->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
