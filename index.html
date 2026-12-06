@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>Fashion Detailing | Детейлинг-центр</title>
   <style>
-    /* Сброс и глобальные стили */
     * {
       margin: 0;
       padding: 0;
@@ -26,16 +25,17 @@
       padding: 0 24px;
     }
 
-    /* Яркие акценты */
+    /* Салатовый акцент */
     .accent {
-      color: #f5b042;
+      color: #a3e635;
     }
 
+    /* Кнопки — салатовые */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #f5b042;
+      background: #a3e635;
       color: #0a0c0f;
       font-weight: 700;
       padding: 14px 32px;
@@ -46,26 +46,26 @@
       transition: all 0.25s ease;
       border: none;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(245, 176, 66, 0.25);
+      box-shadow: 0 8px 20px rgba(163, 230, 53, 0.25);
     }
 
     .btn:hover {
-      background: #ffc25e;
+      background: #b4f04a;
       transform: translateY(-2px);
-      box-shadow: 0 15px 30px rgba(245, 176, 66, 0.35);
+      box-shadow: 0 15px 30px rgba(163, 230, 53, 0.4);
     }
 
     .btn-outline {
       background: transparent;
-      border: 2px solid #f5b042;
-      color: #f5b042;
+      border: 2px solid #a3e635;
+      color: #a3e635;
       box-shadow: none;
     }
 
     .btn-outline:hover {
-      background: #f5b042;
+      background: #a3e635;
       color: #0a0c0f;
-      box-shadow: 0 8px 20px rgba(245, 176, 66, 0.3);
+      box-shadow: 0 8px 20px rgba(163, 230, 53, 0.3);
     }
 
     h1, h2, h3 {
@@ -85,14 +85,14 @@
       margin-bottom: 48px;
     }
 
-    /* Шапка / главный экран */
+    /* Hero */
     .hero {
       min-height: 90vh;
       display: flex;
       align-items: center;
       position: relative;
       padding: 80px 0 60px;
-      background: radial-gradient(circle at 80% 30%, rgba(245, 176, 66, 0.08) 0%, transparent 50%);
+      background: radial-gradient(circle at 80% 30%, rgba(163, 230, 53, 0.08) 0%, transparent 50%);
     }
 
     .hero-content {
@@ -101,14 +101,14 @@
 
     .hero-badge {
       display: inline-block;
-      background: rgba(245, 176, 66, 0.15);
-      color: #f5b042;
+      background: rgba(163, 230, 53, 0.12);
+      color: #a3e635;
       font-weight: 600;
       padding: 8px 18px;
       border-radius: 40px;
       font-size: 0.9rem;
       margin-bottom: 28px;
-      border: 1px solid rgba(245, 176, 66, 0.3);
+      border: 1px solid rgba(163, 230, 53, 0.3);
       backdrop-filter: blur(4px);
     }
 
@@ -131,7 +131,7 @@
       gap: 16px;
     }
 
-    /* Карточки услуг */
+    /* Services */
     .services {
       padding: 100px 0;
     }
@@ -154,7 +154,7 @@
 
     .service-card:hover {
       transform: translateY(-8px);
-      border-color: #f5b042;
+      border-color: #a3e635;
       box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.8);
     }
 
@@ -178,7 +178,7 @@
     .service-price {
       font-size: 1.8rem;
       font-weight: 800;
-      color: #f5b042;
+      color: #a3e635;
       margin-bottom: 6px;
     }
 
@@ -196,7 +196,7 @@
       margin-top: 16px;
     }
 
-    /* До / После */
+    /* Before / After */
     .before-after {
       padding: 80px 0;
     }
@@ -225,7 +225,7 @@
     }
 
     .ba-label span:first-child {
-      color: #f5b042;
+      color: #a3e635;
     }
 
     .ba-label span:last-child {
@@ -261,7 +261,7 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Отзывы */
+    /* Reviews */
     .reviews {
       padding: 80px 0;
     }
@@ -285,7 +285,7 @@
     }
 
     .review-stars {
-      color: #f5b042;
+      color: #a3e635;
       font-size: 1.2rem;
       letter-spacing: 2px;
       margin-bottom: 18px;
@@ -313,7 +313,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      color: #f5b042;
+      color: #a3e635;
       font-size: 1.1rem;
     }
 
@@ -327,7 +327,7 @@
       color: #7e8a96;
     }
 
-    /* Контакты */
+    /* Contacts */
     .contacts {
       padding: 80px 0 100px;
     }
@@ -376,7 +376,7 @@
     }
 
     .contact-item a:hover {
-      color: #f5b042;
+      color: #a3e635;
     }
 
     .map-placeholder {
@@ -403,7 +403,7 @@
       font-size: 0.95rem;
     }
 
-    /* Футер */
+    /* Footer */
     .footer {
       border-top: 1px solid #1a2128;
       padding: 40px 0;
@@ -412,7 +412,19 @@
       font-size: 0.9rem;
     }
 
-    /* Адаптив */
+    /* Анимация появления */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
     @media (max-width: 1024px) {
       .services-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -487,7 +499,7 @@
   </style>
 </head>
 <body>
-  <!-- Главный экран -->
+  <!-- Hero -->
   <section class="hero">
     <div class="container">
       <div class="hero-content">
@@ -502,39 +514,35 @@
     </div>
   </section>
 
-  <!-- Услуги -->
+  <!-- Services -->
   <section class="services" id="services">
     <div class="container">
-      <h2>Что мы делаем <span class="accent">лучше всех</span></h2>
-      <p class="section-subtitle">Четыре ключевых направления, которые вернут вашему автомобилю заводской лоск и защитят его на годы.</p>
+      <h2 class="fade-in">Что мы делаем <span class="accent">лучше всех</span></h2>
+      <p class="section-subtitle fade-in">Четыре ключевых направления, которые вернут вашему автомобилю заводской лоск и защитят его на годы.</p>
 
       <div class="services-grid">
-        <!-- Карточка 1 -->
-        <div class="service-card">
+        <div class="service-card fade-in">
           <div class="service-icon">✨</div>
           <h3>Полировка кузова</h3>
           <p class="service-desc">Убираем царапины, голограммы и матовость. Кузов снова сияет как из салона.</p>
           <div class="service-price">от 12 000 ₽ <small>/ 1 этап</small></div>
           <div class="service-tag">⏱ 4–6 часов • Гарантия 1 год</div>
         </div>
-        <!-- Карточка 2 -->
-        <div class="service-card">
+        <div class="service-card fade-in">
           <div class="service-icon">🧼</div>
           <h3>Химчистка салона</h3>
           <p class="service-desc">Глубокая чистка всех поверхностей: от потолка до багажника. Убираем запахи и пятна.</p>
           <div class="service-price">от 8 500 ₽ <small>/ комплекс</small></div>
           <div class="service-tag">⏱ 3–5 часов • Сушка входит</div>
         </div>
-        <!-- Карточка 3 -->
-        <div class="service-card">
+        <div class="service-card fade-in">
           <div class="service-icon">🛡️</div>
           <h3>Оклейка плёнкой</h3>
           <p class="service-desc">Защита от сколов, царапин и ультрафиолета. Матовая, глянцевая или цветная — на выбор.</p>
           <div class="service-price">от 25 000 ₽ <small>/ полный кузов</small></div>
           <div class="service-tag">⏱ 2–3 дня • Плёнка 5 лет</div>
         </div>
-        <!-- Карточка 4 -->
-        <div class="service-card">
+        <div class="service-card fade-in">
           <div class="service-icon">💎</div>
           <h3>Керамика</h3>
           <p class="service-desc">Жидкое стекло для кузова. Грязь не липнет, вода скатывается, блеск держится месяцами.</p>
@@ -545,13 +553,13 @@
     </div>
   </section>
 
-  <!-- До / После -->
+  <!-- Before / After -->
   <section class="before-after">
     <div class="container">
-      <h2>Результат <span class="accent">говорит сам</span></h2>
-      <p class="section-subtitle">Каждый автомобиль проходит несколько этапов контроля качества. Вот как меняется внешний вид после наших процедур.</p>
+      <h2 class="fade-in">Результат <span class="accent">говорит сам</span></h2>
+      <p class="section-subtitle fade-in">Каждый автомобиль проходит несколько этапов контроля качества. Вот как меняется внешний вид после наших процедур.</p>
 
-      <div class="ba-grid">
+      <div class="ba-grid fade-in">
         <div class="ba-item">
           <div class="ba-label">
             <span>До</span>
@@ -568,7 +576,7 @@
         </div>
       </div>
 
-      <div class="ba-grid" style="margin-top: 24px;">
+      <div class="ba-grid fade-in" style="margin-top: 24px;">
         <div class="ba-item">
           <div class="ba-label">
             <span>До</span>
@@ -587,14 +595,14 @@
     </div>
   </section>
 
-  <!-- Отзывы -->
+  <!-- Reviews -->
   <section class="reviews">
     <div class="container">
-      <h2>Клиенты <span class="accent">доверяют</span></h2>
-      <p class="section-subtitle">Более 500 автомобилей прошли через руки наших мастеров. Вот что они говорят.</p>
+      <h2 class="fade-in">Клиенты <span class="accent">доверяют</span></h2>
+      <p class="section-subtitle fade-in">Более 500 автомобилей прошли через руки наших мастеров. Вот что они говорят.</p>
 
       <div class="reviews-grid">
-        <div class="review-card">
+        <div class="review-card fade-in">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">«После полировки машина выглядит лучше, чем при покупке из салона. Парни работают чисто, всё объясняют. Отдельное спасибо за керамику — грязь вообще не держится!»</p>
           <div class="review-author">
@@ -605,7 +613,7 @@
             </div>
           </div>
         </div>
-        <div class="review-card">
+        <div class="review-card fade-in">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">«Заказывала химчистку салона после детей и собаки. Результат превзошёл ожидания — ни одного пятна, запах свежести. Приятно, что сделали быстрее заявленного.»</p>
           <div class="review-author">
@@ -616,7 +624,7 @@
             </div>
           </div>
         </div>
-        <div class="review-card">
+        <div class="review-card fade-in">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">«Оклеивал плёнкой весь кузов. Цвет выбрал матовый синий — смотрится бомбически. Мастера подошли творчески, показали образцы, посоветовали. Доволен на 100%.»</p>
           <div class="review-author">
@@ -631,17 +639,17 @@
     </div>
   </section>
 
-  <!-- Контакты -->
+  <!-- Contacts -->
   <section class="contacts" id="contacts">
     <div class="container">
-      <div class="contacts-wrapper">
+      <div class="contacts-wrapper fade-in">
         <div class="contacts-info">
           <h2>Приезжайте <span class="accent">в гости</span></h2>
           <div class="contact-item">
             <div class="contact-icon">📍</div>
             <div>
               <strong>Адрес</strong>
-              <p>Москва, ул. Автозаводская, 18, стр. 4</p>
+            <p>Рабочая ул., 2, стр. 2, Ногинск</p>
             </div>
           </div>
           <div class="contact-item">
@@ -674,7 +682,7 @@
     </div>
   </section>
 
-  <!-- Футер -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <p>© 2026 Fashion Detailing — детейлинг-центр. Все права защищены.</p>
@@ -682,8 +690,8 @@
     </div>
   </footer>
 
-  <!-- Плавный скролл для якорей -->
   <script>
+    // Плавный скролл для якорей
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
@@ -693,6 +701,18 @@
         }
       });
     });
+
+    // Анимация появления при скролле
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
